@@ -1,0 +1,24 @@
+<%= render 'partials/dashboard/wrapper' do %>
+  <%= render 'partials/dashboard/section', title: "Lista de estudantes", desc: "Lista de todos os estudantes cadastrados" do %>
+    <%= render partial: "partials/dashboard/data_table", locals: {
+      q_object: @q,
+      search_url: admins_students_path,
+      export_url: export_pdf_admins_students_path,
+      turbo_frame_id: "students_table",
+      models: @students,
+      columns_header: ["Nome completo", "CPF", "Data de nascimento", "Data da matrícula", "E-mail", "Número de matrícula", "Turma"],
+      columns_body: [:full_name, :cpf, :birth_date, :enrollment_date, :email, :enrollment_number, :school_class_name],
+      filters: [
+        { key: :first_name_or_last_name_cont, label: "Nome do aluno", description: "Busque pelo nome do aluno", placeholder: "Filtrar por nome" },
+        { key: :enrollment_number_cont, label: "Número de matrícula", description: "Digite um número de matrícula", placeholder: "Filtrar por matrícula" },
+        { key: :cpf_cont, label: "CPF", description: "Digite um CPF para buscar", placeholder: "Filtrar por CPF" },
+        { key: :email_cont, label: "E-mail", description: "Busque pelo e-mail cadastrado", placeholder: "Filtrar por e-mail" }
+      ],
+      sort_description: "Ordene por data de matrícula",
+      sort_options: [
+        ["Mais recente", "enrollment_date desc"],
+        ["Mais antigo", "enrollment_date asc"]
+      ]
+    } %>
+  <% end %>
+<% end %>

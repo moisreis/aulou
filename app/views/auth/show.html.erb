@@ -1,0 +1,28 @@
+<% if admin_signed_in? %>
+  <%= link_to 'Dashboard', admins_dashboard_path, class: "Button Button_link" %>
+<% else %>
+  <p>Você não está logado como admin. Por favor, faça o login.</p>
+<% end %>
+
+
+
+<% if student_signed_in? %>
+  Olá aluno
+<% else %>
+  <p>Você não está logado como student. Por favor, faça o login.</p>
+<% end %>
+
+<main class="Registration">
+  <%= render 'partials/registration/bg', bg_path: "on-fire/Log in_2.svg", class: "bg-is-tertiary" %>
+  <%= render 'partials/registration/container', shows_model_links: "no", shows_standart_content: "no", welcome_message: "Bem-vindo ao <i><b>Aulou!</b></i>".html_safe, welcome_feedback: "Você está prestes a transformar a educação. Escolha como deseja acessar e comece sua jornada!" do %>
+    <%= link_to 'Sou estudante', new_student_session_path, class: "Button Button_primary" %>
+    <%= link_to 'Sou professor', new_teacher_session_path, class: "Button Button_secondary" %>
+    <%= link_to 'Sou responsável', new_guardian_session_path, class: "Button Button_outline" %>
+    <%= link_to 'Sou administrador', new_admin_session_url, class: "Button Button_link no-underline-button" %>
+  <% end %>
+</main>
+
+
+
+
+

@@ -1,0 +1,15 @@
+<main class="Registration">
+  <%= render 'partials/registration/bg', bg_path: "on-fire/Coming soon_2.svg", class: "bg-is-tertiary" %>
+  <%= render 'partials/registration/container', shows_standart_content: "yes", welcome_message: "Seja bem-vindo ao <i><b>Aulou!</b></i>".html_safe, welcome_feedback: "Falta pouco para começar sua jornada. Vamos lá?" do %>
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+      <%= render 'partials/dashboard/input_field', f: f, name: :email, label: "Informe seu e-mail", field_type: :email_field, placeholder: "seuemail@email.com", desc: "Informe um e-mail válido" %>
+      <%= render 'partials/dashboard/input_field', f: f, name: :password, label: "Crie uma senha", field_type: :password_field, placeholder: "SuaSenha123@", desc: "Crie uma senha segura com, pelo menos, 6 caracteres" %>
+      <%= render 'partials/dashboard/input_field', f: f, name: :password_confirmation, label: "Confirme sua senha", field_type: :password_field, placeholder: "SuaSenha123@", desc: "Repita sua senha" %>
+      <%= f.submit "Criar conta", class: "Button Button_primary has-no-underline-button" %>
+    <% end %>
+  <% end %>
+</main>
+
+
+
+

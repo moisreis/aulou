@@ -1,0 +1,35 @@
+<section class="RegistrationContainer">
+  <div class="RegistrationContainer_logo">
+    <%= render 'partials/logo' %>
+  </div>
+  <div class="RegistrationContainer_header">
+    <% shows_standart_content ||= 'no' %>
+    <%- if shows_standart_content != 'no' %>
+      <%#
+      Maps Devise resource names to user-friendly labels for display.
+      If the resource name is not found in the hash, fallback to a humanized version of the symbol.
+      %>
+      <% model_labels = { student: "estudante", admin: "diretor", guardian: "responsável", teacher: "professor" } %>
+      <%- if controller_name != 'sessions' %>
+        <%= content_tag :span, "Registrando-se como #{model_labels[resource_name] || resource_name.to_s.humanize}", class: "Badge Badge_accent" %>
+      <% else %>
+        <%= content_tag :span, "Entrando como #{model_labels[resource_name] || resource_name.to_s.humanize}", class: "Badge Badge_accent" %>
+      <% end %>
+    <% end %>
+    <%= content_tag :h1, welcome_message %>
+    <%= content_tag :p, welcome_feedback %>
+  </div>
+  <div class="RegistrationContainer_form">
+    <%= yield %>
+    <%- if shows_standart_content != 'no' %>
+      <%= render "devise/shared/links" %>
+    <% end %>
+  </div>
+  <% shows_model_links ||= 'yes' %>
+  <%- if shows_model_links == 'yes' %>
+    <%= render 'partials/registration/model_links', model_name: resource_name.to_s %>
+  <% end %>
+  <p>Ao criar uma conta ou usar nossa plataforma, você concorda com nossos <a>Termos de Serviço</a>,
+    <a>Política de Privacidade</a> e nossas
+    <a>Configurações de Notificação</a> padrão.</p>
+</section>

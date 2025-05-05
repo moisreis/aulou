@@ -1,0 +1,42 @@
+@use "../mixins/flex" as flex;
+@use "../mixins/grid" as grid;
+@use "../mixins/border" as border;
+@use "../mixins/media" as media;
+
+.DashboardSection {
+  @include flex.flex-col-start;
+  align-items: flex-start;
+  gap: var(--space-l);
+  width: 100%;
+
+  &_header {
+    @include flex.flex-row-between;
+    gap: var(--space-m);
+    width: 100%;
+
+    &-labels {
+      @include flex.flex-col-start;
+      align-items: flex-start;
+      gap: var(--space-s);
+
+      & > h2 {
+        font-size: var(--font-size-3xl);
+        font-weight: 500;
+        font-family: var(--font-family-heading);
+      }
+
+      & > p {
+        font-size: var(--font-size-s);
+        font-weight: 400;
+        font-family: var(--font-family-body);
+        color: var(--color-text-muted);
+      }
+    }
+  }
+
+  &_list {
+    @include flex.flex-row-start;
+    gap: var(--space-m);
+    width: 100%;
+  }
+}

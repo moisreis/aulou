@@ -1,0 +1,28 @@
+<%= render 'partials/dashboard/wrapper' do %>
+  <%= render 'partials/dashboard/section', title: "Lista de turmas", desc: "Lista de todos os turmas cadastradas" do %>
+    <%= render partial: "partials/dashboard/data_table", locals: {
+      q_object: @q,
+      search_url: admins_school_classes_path,
+      export_url: export_pdf_admins_school_classes_path,
+      turbo_frame_id: "school_classes_table",
+      models: @school_classes,
+      columns_header: ["Nome", "Código", "Data de registro", "Turno", "Nível de ensino", "Ano letivo", "Série"],
+      columns_body: [:name, :registration_number, :registration_date, :shift_label, :education_level_label, :year, :grade_label],
+      filters: [
+        { key: :name_cont, label: "Nome da turma", description: "Busque pelo nome da turma", placeholder: "1A, 2B..." },
+        { key: :registration_number_cont, label: "Código de registro", description: "Busque pelo código", placeholder: "99-TU-99999" },
+        { key: :shift_eq, label: "Turno", description: "Selecione o turno das aulas", placeholder: "Matutino, Vespertino..." , type: :select, options: SchoolClass.shifts.map { |key, _| [key.humanize, key] } },
+        { key: :education_level_eq, label: "Nível de ensino", description: "Filtre por nível", placeholder: "Fundamental I", type: :select, options: SchoolClass.education_levels.map { |key, _| [key.humanize, key] } },
+        { key: :year_eq, label: "Ano letivo", description: "Ano em que a turma foi criada", placeholder: "2024" },
+        { key: :grade_eq, label: "Série", description: "Filtre por série", placeholder: "1º ano", type: :select, options: SchoolClass.grades.map { |key, value| [value, key] } }
+      ],
+      sort_description: "Ordene por data ou nome",
+      sort_options: [
+        ["Mais recente", "created_at desc"],
+        ["Mais antiga", "created_at asc"],
+        ["Nome (A-Z)", "name asc"],
+        ["Nome (Z-A)", "name desc"]
+      ]
+    } %>
+  <% end %>
+<% end %>

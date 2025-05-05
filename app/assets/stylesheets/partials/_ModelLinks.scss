@@ -1,0 +1,30 @@
+@use "../mixins/flex" as flex;
+@use "../mixins/grid" as grid;
+@use "../mixins/border" as border;
+@use "../mixins/media" as media;
+
+/*
+==========================================================================
+  Model Links Navigation
+==========================================================================
+
+  Container for model-specific navigation links.
+  Aligned horizontally and wraps responsively on small viewports.
+
+==========================================================================
+*/
+.ModelLinks {
+  position: relative;
+  z-index: 10;
+  width: fit-content;
+  @include flex.flex-row-center;
+  gap: var(--space-m);
+
+  @include media.media("visible-on-mobile") {
+    flex-wrap: wrap;
+  }
+
+  & > a {
+    width: fit-content;
+  }
+}

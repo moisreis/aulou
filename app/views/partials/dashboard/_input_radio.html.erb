@@ -1,0 +1,13 @@
+<div class="InputField">
+  <%= form.label name, label_text || name.to_s.humanize %>
+  <div class="InputRadio">
+    <% options.each do |key, value| %>
+      <% id = "#{name}_#{key}" %>
+      <%= form.radio_button name, key, id: id, class: "InputRadio_input" %>
+      <label for="<%= id %>" class="InputRadio_label"><%= value %></label>
+    <% end %>
+  </div>
+  <% if description.present? %>
+    <p><%= description %></p>
+  <% end %>
+</div>

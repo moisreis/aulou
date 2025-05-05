@@ -1,0 +1,25 @@
+@use "../mixins/flex" as flex;
+@use "../mixins/grid" as grid;
+@use "../mixins/border" as border;
+@use "../mixins/media" as media;
+
+.pagination {
+  @include flex.flex-row-start;
+  gap: var(--space-m);
+}
+
+.current {
+  background-color: var(--color-accent-light) !important;
+  border: 1px solid var(--color-border) !important;
+  color: var(--color-text-body) !important;
+  text-decoration: none !important;
+}
+
+.page:hover {
+  background-color: var(--color-accent-light) !important;
+}
+
+span > a {
+  text-decoration: none !important;
+  color: var(--color-text-body) !important;
+}

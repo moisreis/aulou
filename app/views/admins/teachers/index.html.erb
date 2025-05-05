@@ -1,0 +1,24 @@
+<%= render 'partials/dashboard/wrapper' do %>
+  <%= render 'partials/dashboard/section', title: "Lista de professores", desc: "Lista de todos os estudantes cadastrados" do %>
+    <%= render partial: "partials/dashboard/data_table", locals: {
+      q_object: @q,
+      search_url: admins_teachers_path,
+      export_url: export_pdf_admins_teachers_path,
+      turbo_frame_id: "teachers_table",
+      models: @teachers,
+      columns_header: ["Nome completo", "CPF", "Data de nascimento", "Data da contratação", "E-mail", "Número de contratação"],
+      columns_body: [:full_name, :cpf, :birth_date, :registration_date, :email, :registration_number],
+      filters: [
+        { key: :first_name_or_last_name_cont, label: "Nome do professor", description: "Busque pelo nome do professor", placeholder: "Filtrar por nome" },
+        { key: :registration_number_cont, label: "Número de contratação", description: "Digite um número de contratação", placeholder: "Filtrar por contratação" },
+        { key: :cpf_cont, label: "CPF", description: "Digite um CPF para buscar", placeholder: "Filtrar por CPF" },
+        { key: :email_cont, label: "E-mail", description: "Busque pelo e-mail cadastrado", placeholder: "Filtrar por e-mail" }
+      ],
+      sort_description: "Ordene por data de contratação",
+      sort_options: [
+        ["Mais recente", "registration_date desc"],
+        ["Mais antigo", "registration_date asc"]
+      ]
+    } %>
+  <% end %>
+<% end %>

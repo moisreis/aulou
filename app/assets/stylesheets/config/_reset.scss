@@ -1,0 +1,107 @@
+/*
+==========================================================================
+  CSS Reset and Base Styles
+==========================================================================
+
+  These rules normalize default browser styles and define base-level
+  properties like layout, typography, and responsive behavior. This ensures
+  consistency and predictability across different browsers and devices.
+
+==========================================================================
+*/
+
+/*
+Set box-sizing to border-box for all elements (including pseudo-elements)
+to make layout sizing more intuitive
+*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Remove default margin and padding for all elements */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Ensure scrollbars are always visible to avoid layout shift
+and set full height on the html element
+*/
+html {
+  overflow-y: scroll;
+  height: 100%;
+}
+
+/*
+Base styles for body including layout structure, background, text color,
+and typography settings
+*/
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  max-width: 100vw;
+  background-color: var(--color-white);
+  color: var(--color-text-body);
+  line-height: var(--line-height-body);
+  font-family: var(--font-family-body);
+
+  &::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Edge */
+  }
+}
+
+/* Make media elements responsive and block-level for better layout control */
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Ensure form elements inherit font styles from the body */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Standardize heading color and line height */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-text-body);
+  line-height: var(--line-height-heading);
+}
+
+/* Define font sizes for each heading level using design tokens */
+h1 {
+  font-size: var(--font-size-3xl);
+}
+
+h2 {
+  font-size: var(--font-size-2xl);
+}
+
+h3 {
+  font-size: var(--font-size-xl);
+}
+
+h4 {
+  font-size: var(--font-size-l);
+}
+
+h5 {
+  font-size: var(--font-size-m);
+}
+
+h6 {
+  font-size: var(--font-size-s);
+}

@@ -1,0 +1,30 @@
+<%= render 'partials/dashboard/wrapper' do %>
+  <%= render 'partials/dashboard/section', title: "Editar #{@student.full_name}", desc: "Use este formulário para editar ou deletar um estudante" do %>
+    <%= render 'partials/dashboard/form' do %>
+      <%= form_with model: @student, url: admins_student_path(@student), method: :patch, local: true do |f| %>
+        <%= render 'partials/dashboard/fieldset', subtitle: "Dados do aluno", desc: "Preencha os campos abaixo com informações válidas" do %>
+          <%= render 'partials/dashboard/input_field', f: f, name: :first_name, label: "Primeiro nome", field_type: :text_field, placeholder: "Maria", desc: "Informe o primeiro nome do aluno a ser cadastrado" %>
+          <%= render 'partials/dashboard/input_field', f: f, name: :last_name, label: "Último sobrenome", field_type: :text_field, placeholder: "dos Santos", desc: "Informe o último sobrenome do aluno a ser cadastrado" %>
+          <%= render 'partials/dashboard/input_field', f: f, name: :cpf, label: "CPF", field_type: :text_field, placeholder: "999.999.999-99", desc: "Informe um CPF válido" %>
+          <%= render 'partials/dashboard/input_field', f: f, name: :birth_date, label: "Data de Nascimento", field_type: :date_field, desc: "Qual a data de nascimento do aluno?" %>
+        <% end %>
+        <%= render 'partials/dashboard/fieldset', subtitle: "Dados de cadastro", desc: "Informe um e-mail e uma senha válida (o aluno poderá trocar a senha posteriormente)" do %>
+          <%= render 'partials/dashboard/input_field', f: f, name: :email, label: "E-mail do aluno", field_type: :email_field, placeholder: "mariadossantos@email.com", desc: "Informe um e-mail válido para o aluno" %>
+          <%= render 'partials/dashboard/input_field', f: f, name: :password, label: "Senha", field_type: :password_field, placeholder: "123456@!", desc: "Crie um senha de 6 caracteres" %>
+        <% end %>
+        <%= render 'partials/dashboard/fieldset', subtitle: "Dados acadêmicos", desc: "Preencha os dados abaixo com informações sobre a matrícula" do %>
+          <%= render 'partials/dashboard/input_field', f: f, name: :enrollment_date, label: "Data de matrícula", field_type: :date_field, desc: "Em qual data o aluno foi matriculado?" %>
+          <%= render 'partials/dashboard/input_field', f: f, name: :enrollment_number, label: "Número de matrícula", field_type: :text_field, desc: "Número de matrícula do aluno", is_inactive: true %>
+        <% end %>
+        <%= render 'partials/dashboard/fieldset', subtitle: "Dados de contato", desc: "Preencha com telefone, endereço válido e outros dados" do %>
+          <%= render 'partials/dashboard/input_field', f: f, name: :phone, label: "Telefone", field_type: :text_field, placeholder: "+55 (99) 99999-9999", desc: "Informe um número de telefone válido" %>
+          <%= render 'partials/dashboard/input_field', f: f, name: :address, label: "Endereço", field_type: :text_field, placeholder: "Rua IX, Bairro X, Cidade VI", desc: "Informe o endereço completo do aluno" %>
+        <% end %>
+        <%= f.submit "Atualizar Dados", class: "Button_primary" %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <%= render 'partials/dashboard/section', title: "Remover #{@student.full_name}", desc: "Muito cuidado! Esta ação irá remover #{@student.first_name} do banco de dados permanentemente" do %>
+    <%= button_to "Excluir estudante", admins_student_path(@student), method: :delete, data: { confirm: "Tem certeza que deseja excluir #{@student.first_name}?" }, class: "Button_destructive is-small-button is-fit-content-button" %>
+  <% end %>
+<% end %>

@@ -1,0 +1,16 @@
+@use "../mixins/flex" as flex;
+@use "../mixins/grid" as grid;
+@use "../mixins/border" as border;
+@use "../mixins/media" as media;
+
+.DashboardForm {
+  padding: var(--space-xl);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-small);
+  width: 100%;
+  //box-shadow: var(--shadow-sm);
+
+  & > form {
+    gap: var(--space-xl);
+  }
+}

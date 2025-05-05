@@ -1,0 +1,12 @@
+@use "../mixins/flex" as flex;
+
+.Logo {
+  @include flex.flex-row-start;
+  gap: var(--space-xs);
+
+  &_label {
+    font-size: var(--font-size-l);
+    font-weight: 400;
+    font-style: italic;
+  }
+}

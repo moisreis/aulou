@@ -1,0 +1,17 @@
+/*
+==========================================================================
+  Label Styling
+==========================================================================
+
+  Applies consistent typography to all form labels. Ensures labels
+  are easily distinguishable from other text by using a body font,
+  medium weight, and small size.
+
+==========================================================================
+*/
+label {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+}

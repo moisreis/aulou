@@ -1,0 +1,30 @@
+@use "../mixins/flex" as flex;
+@use "../mixins/grid" as grid;
+@use "../mixins/border" as border;
+@use "../mixins/media" as media;
+
+.DashboardCard {
+  padding: var(--space-xl);
+  @include flex.flex-col-start;
+  gap: var(--space-s);
+  align-items: flex-start;
+  @include border.border;
+  //border-color: var(--color-tertiary);
+  border-radius: var(--border-radius);
+  background-color: var(--color-white);
+
+  & > h3 {
+    font-size: var(--font-size-s);
+    font-weight: 400;
+    font-family: var(--font-family-body);
+    color: var(--color-text-muted);
+    text-transform: capitalize;
+  }
+
+  & > span {
+    font-size: var(--font-size-5xl);
+    font-weight: 900;
+    font-family: var(--font-family-heading);
+    text-transform: uppercase;
+  }
+}

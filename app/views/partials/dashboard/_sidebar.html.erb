@@ -1,0 +1,65 @@
+<aside class="DashboardSidebar">
+  <div class="DashboardSidebar_header">
+    <div class="DashboardSidebar_header-button">
+      <div class="DashboardSidebar_header-button--avatar">
+        <% if current_admin.profile_picture.attached? %>
+          <%= image_tag current_admin.profile_picture %>
+        <% else %>
+          <%= image_tag current_admin.profile_picture %>
+        <% end %>
+      </div>
+      <div class="DashboardSidebar_header-button--labels">
+        <%= content_tag :h5, "Moisés Reis" %>
+        <%= content_tag :span, "DIRETOR" %>
+      </div>
+    </div>
+  </div>
+  <nav class="DashboardSidebar_nav">
+    <%= render 'partials/dashboard/nav_group', subtitle: "Geral" do %>
+      <%= link_to admins_dashboard_path, class: "Button Button_accent is-small-button is-left-aligned-button #{'is-active' if current_page?(admins_dashboard_path)}" do %>
+        <%= inline_svg "house.svg" %>
+        <%= content_tag :span, "Início" %>
+      <% end %>
+    <% end %>
+    <%= render 'partials/dashboard/nav_group', subtitle: "Alunos" do %>
+      <%= link_to new_admins_student_path, class: "Button Button_accent is-small-button is-left-aligned-button #{'is-active' if current_page?(new_admins_student_path)}" do %>
+        <%= inline_svg "plus.svg" %>
+        <%= content_tag :span, "Adicionar novo" %>
+      <% end %>
+      <%= link_to admins_students_path, class: "Button Button_accent is-small-button is-left-aligned-button #{'is-active' if current_page?(admins_students_path)}" do %>
+        <%= inline_svg "table-2.svg" %>
+        <%= content_tag :span, "Ver todos" %>
+      <% end %>
+    <% end %>
+    <%= render 'partials/dashboard/nav_group', subtitle: "Professores" do %>
+      <%= link_to new_admins_teacher_path, class: "Button Button_accent is-small-button is-left-aligned-button #{'is-active' if current_page?(new_admins_teacher_path)}" do %>
+        <%= inline_svg "plus.svg" %>
+        <%= content_tag :span, "Adicionar novo" %>
+      <% end %>
+      <%= link_to admins_teachers_path, class: "Button Button_accent is-small-button is-left-aligned-button #{'is-active' if current_page?(admins_teachers_path)}" do %>
+        <%= inline_svg "table-2.svg" %>
+        <%= content_tag :span, "Ver todos" %>
+      <% end %>
+    <% end %>
+    <%= render 'partials/dashboard/nav_group', subtitle: "Turmas" do %>
+      <%= link_to new_admins_school_class_path, class: "Button Button_accent is-small-button is-left-aligned-button #{'is-active' if current_page?(new_admins_school_class_path)}" do %>
+        <%= inline_svg "plus.svg" %>
+        <%= content_tag :span, "Adicionar nova" %>
+      <% end %>
+      <%= link_to admins_school_classes_path, class: "Button Button_accent is-small-button is-left-aligned-button #{'is-active' if current_page?(admins_school_classes_path)}" do %>
+        <%= inline_svg "table-2.svg" %>
+        <%= content_tag :span, "Ver todos" %>
+      <% end %>
+    <% end %>
+  </nav>
+  <div class="DashboardSidebar_bottom">
+    <%= button_tag root_path, class: "Button Button_outline is-small-button is-left-aligned-button" do %>
+      <%= inline_svg "settings.svg" %>
+      <%= content_tag :span, "Editar perfil" %>
+    <% end %>
+    <%= button_tag root_path, class: "Button Button_destructive is-small-button is-left-aligned-button" do %>
+      <%= inline_svg "log-out.svg" %>
+      <%= content_tag :span, "Sair" %>
+    <% end %>
+  </div>
+</aside>

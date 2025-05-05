@@ -1,0 +1,20 @@
+<section class="DashboardSection">
+  <div class="DashboardSection_header">
+    <div class="DashboardSection_header-labels">
+      <% desc ||= nil %>
+      <%= content_tag :h2, title %>
+      <% if desc.present? %>
+        <%= content_tag :p, desc %>
+      <% end %>
+    </div>
+    <% action_name ||= nil %>
+    <% if action_name.present? %>
+      <%= button_tag root_path, class: "Button Button_secondary is-small-button is-fit-content-button" do %>
+        <%= content_tag :span, action_name %>
+      <% end %>
+    <% end %>
+  </div>
+  <div class="DashboardSection_list">
+    <%= yield %>
+  </div>
+</section>

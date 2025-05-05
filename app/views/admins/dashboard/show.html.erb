@@ -1,0 +1,35 @@
+<%= render 'partials/dashboard/wrapper' do %>
+  <%= render 'partials/dashboard/section', title: "Olá, #{current_admin.email}", action_name: "Adicionar novo" do %>
+    <%= render 'partials/dashboard/card', title: "Estudantes matriculados", qtd: @students_count %>
+    <%= render 'partials/dashboard/card', title: "Professores cadastrados", qtd: @teachers_count %>
+    <%= render 'partials/dashboard/card', title: "Turmas ativas", qtd: @school_classes_count %>
+  <% end %>
+  <%= render 'partials/dashboard/section', title: "Lista de estudantes", action_name: "Ver todos" do %>
+    <%= render partial: "partials/dashboard/table", locals: {
+      columns_header: ["Nome completo", "CPF", "Data de nascimento", "Data da matrícula", "E-mail", "Número de matrícula"],
+      columns_body: [:full_name, :cpf, :birth_date, :enrollment_date, :email, :enrollment_number],
+      models: @students
+    } %>
+  <% end %>
+  <%= render 'partials/dashboard/section', title: "Lista de professores", action_name: "Ver todos" do %>
+    <%= render partial: "partials/dashboard/table", locals: {
+      columns_header: ["Nome completo", "CPF", "Data de nascimento", "Data da contratação", "E-mail", "Número de registro"],
+      columns_body: [:full_name, :cpf, :birth_date, :registration_date, :email, :registration_number],
+      models: @teachers
+    } %>
+  <% end %>
+  <%= render 'partials/dashboard/section', title: "Lista de turmas", action_name: "Ver todas" do %>
+    <%= render partial: "partials/dashboard/table", locals: {
+      columns_header: ["Nome", "Código", "Data de registro", "Turno", "Nível de ensino", "Ano letivo", "Série"],
+      columns_body: [:name, :registration_number, :registration_date, :shift_label, :education_level_label, :year, :grade_label],
+      models: @school_classes
+    } %>
+  <% end %>
+  <%= render 'partials/dashboard/section', title: "Lista de disciplinas", action_name: "Ver todas" do %>
+    <%= render partial: "partials/dashboard/table", locals: {
+      columns_header: ["Nome completo", "CPF", "Data de nascimento", "Data da matrícula", "E-mail", "Número de matrícula"],
+      columns_body: [:full_name, :cpf, :birth_date, :enrollment_date, :email, :enrollment_number],
+      models: @students
+    } %>
+  <% end %>
+<% end %>

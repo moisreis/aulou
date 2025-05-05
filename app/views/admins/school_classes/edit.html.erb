@@ -1,0 +1,84 @@
+<%= render 'partials/dashboard/wrapper' do %>
+  <%= render 'partials/dashboard/section', title: "Editar #{@school_class.name}", desc: "Use este formulário para editar ou deletar uma turma" do %>
+    <%= render 'partials/dashboard/form' do %>
+      <%= form_with model: @school_class, url: admins_school_class_path(@school_class), method: :patch, local: true do |f| %>
+        <%= render 'partials/dashboard/error_message', model: @school_class, resource_name: "turma" %>
+        <%= render 'partials/dashboard/fieldset', subtitle: "Nome da turma", desc: "Preencha os campos abaixo com informações válidas" do %>
+          <div class="field">
+            <%= f.label :name, "Nome da turma" %>
+            <%= f.text_field :name, placeholder: "1A" %>
+            <p>Informe o nome da turma (1A, 2A, 1B...)</p>
+          </div>
+          <div class="field">
+            <%= f.label :year, "Ano letivo" %>
+            <%= f.text_field :year, placeholder: "2025" %>
+            <p>Em qual ano a turma foi criada?</p>
+          </div>
+          <div class="field">
+            <%= f.label :registration_date, "Data de registro" %>
+            <%= f.date_field :registration_date %>
+            <p>Quando esta turma foi criada?</p>
+          </div>
+        <% end %>
+        <%= render 'partials/dashboard/fieldset', subtitle: "Dados de cadastro", desc: "Preencha os campos abaixo com informações válidas" do %>
+          <div class="field">
+            <%= f.label :shift, "Turno" %>
+            <div class="field_radio">
+              <% SchoolClass.shifts.each do |key, value| %>
+                <div class="field_radio-list">
+                  <%= f.radio_button :shift, key %>
+                  <%= f.label :shift, value, value: key %>
+                </div>
+              <% end %>
+            </div>
+            <p>Informe um turno para as aulas da turma</p>
+          </div>
+          <div class="field">
+            <%= f.label :education_level, "Nível de ensino" %>
+            <div class="field_radio">
+              <% SchoolClass.education_levels.each do |key, value| %>
+                <div class="field_radio-list">
+                  <%= f.radio_button :education_level, key %>
+                  <%= f.label :education_level, value, value: key %>
+                </div>
+              <% end %>
+            </div>
+            <p>Qual o nível de ensino da turma?</p>
+          </div>
+        <% end %>
+        <%= render 'partials/dashboard/fieldset', subtitle: "Dados acadêmicos", desc: "Preencha os campos abaixo com informações válidas" do %>
+          <div class="field">
+            <%= f.label :grade, "Nível de ensino" %>
+            <div class="field_radio">
+              <% SchoolClass.grades.each do |key, value| %>
+                <div class="field_radio-list">
+                  <%= f.radio_button :grade, key %>
+                  <%= f.label :grade, value, value: key %>
+                </div>
+              <% end %>
+            </div>
+            <p>Qual o nível de ensino da turma?</p>
+          </div>
+        <% end %>
+        <%= render 'partials/dashboard/fieldset', subtitle: "Alunos da turma", desc: "Adicione alunos á turma" do %>
+          <div class="field">
+            <%= f.label :student_ids, "Adicionar alunos à turma" %>
+            <div class="field_radio">
+              <% @students.each do |student| %>
+                <div class="field_radio-list">
+                  <%= check_box_tag "school_class[student_ids][]", student.id, @school_class.student_ids.include?(student.id), id: "student_#{student.id}" %>
+                  <%= label_tag "student_#{student.id}", student.full_name %>
+                </div>
+              <% end %>
+            </div>
+            <p>Selecione os alunos que farão parte desta turma</p>
+          </div>
+        <% end %>
+        <%= f.submit "Criar Turma", class: "Button_primary" %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <%= render 'partials/dashboard/section', title: "Remover #{@school_class.name}", desc: "Muito cuidado! Esta ação irá remover #{@school_class.name} do banco de dados permanentemente" do %>
+    <%= button_to "Excluir estudante", admins_school_class_path(@school_class), method: :delete, data: { confirm: "Tem certeza que deseja excluir #{@school_class.name}?" }, class: "Button_destructive is-small-button is-fit-content-button" %>
+  <% end %>
+<% end %>

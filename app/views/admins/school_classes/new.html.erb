@@ -1,0 +1,55 @@
+<%= render 'partials/dashboard/wrapper' do %>
+  <%= render 'partials/dashboard/section', title: "Cadastrar nova turma", desc: "Use este formulário para cadastrar uma nova turma. Um número de registro será gerado automaticamente ao fim do processo" do %>
+    <%= render 'partials/dashboard/form' do %>
+      <%= form_with model: @school_class, url: admins_school_classes_path, local: true do |form| %>
+        <%= render 'partials/dashboard/fieldset', subtitle: "Nome da turma", desc: "Preencha os campos abaixo com informações válidas" do %>
+          <%= render 'partials/dashboard/input_field', f: form, name: :name, label: "Nome da turma", field_type: :text_field, placeholder: "1A", desc: "Informe o nome da turma (1A, 2A, 1B...)" %>
+          <%= render 'partials/dashboard/input_field', f: form, name: :year, label: "Ano letivo", field_type: :text_field, placeholder: "2025", desc: "Em qual ano a turma foi criada?" %>
+          <%= render 'partials/dashboard/input_field', f: form, name: :registration_date, label: "Data de registro", field_type: :date_field, desc: "Quando esta turma foi criada?" %>
+        <% end %>
+        <%= render 'partials/dashboard/fieldset', subtitle: "Dados de cadastro", desc: "Preencha os campos abaixo com informações válidas" do %>
+          <%= render partial: "partials/dashboard/input_radio", locals: {
+            form: form,
+            name: :shift,
+            options: SchoolClass.shifts,
+            label_text: "Turno",
+            description: "Informe um turno para as aulas da turma"
+          } %>
+          <%= render partial: "partials/dashboard/input_radio", locals: {
+            form: form,
+            name: :education_level,
+            options: SchoolClass.education_levels,
+            label_text: "Nível de ensino",
+            description: "Qual o nível de ensino da turma?"
+          } %>
+        <% end %>
+        <%= render 'partials/dashboard/fieldset', subtitle: "Dados acadêmicos", desc: "Preencha os campos abaixo com informações válidas" do %>
+          <%= render partial: "partials/dashboard/input_select", locals: {
+            form: form,
+            name: :grade,
+            label: "Nível de ensino",
+            collection: SchoolClass.grades.to_a,
+            value_method: 0,
+            text_method: 1,
+            ids: @school_class.grade,
+            desc: "Qual o nível de ensino da turma?"
+          } %>
+        <% end %>
+        <%= render 'partials/dashboard/fieldset', subtitle: "Alunos da turma", desc: "Adicione alunos á turma" do %>
+          <div class="InputField">
+            <%= form.label :student_ids, "Adicionar alunos à turma" %>
+            <%= form.collection_select(
+                  :student_ids, # Attribute
+                  @students, # Collection
+                  :id, # Value method
+                  :full_name, # Text method
+                  { selected: @school_class.student_ids }, # Pre-selected students
+                  { multiple: true, class: "choices-multiple-select" } # HTML options
+                ) %>
+          </div>
+        <% end %>
+        <%= form.submit "Criar Turma", class: "Button_primary" %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

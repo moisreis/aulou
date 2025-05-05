@@ -1,0 +1,9 @@
+<main class="Registration">
+  <%= render 'partials/registration/bg', bg_path: "on-fire/Plants care_2.svg", class: "bg-is-tertiary" %>
+  <%= render 'partials/registration/container', shows_standart_content: "no", welcome_message: "Perdeu sua senha?", welcome_feedback: "Vamos recuperá-la para você!" do %>
+    <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
+      <%= render 'partials/dashboard/input_field', f: f, name: :email, label: "Informe seu e-mail", field_type: :email_field, placeholder: "seuemail@email.com", desc: "Informe um e-mail válido" %>
+      <%= f.submit "Recuperar minha senha" %>
+    <% end %>
+  <% end %>
+</main>

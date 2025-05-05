@@ -1,0 +1,30 @@
+@use "../mixins/flex" as flex;
+@use "../mixins/grid" as grid;
+@use "../mixins/border" as border;
+@use "../mixins/media" as media;
+
+.DashboardDataTable {
+  width: 100%;
+  @include flex.flex-col-start;
+  align-items: flex-start;
+  gap: var(--space-m);
+
+  &_filters {
+    @include flex.flex-row-start;
+    align-items: flex-start;
+    gap: var(--space-s);
+  }
+
+  &_actions {
+    @include flex.flex-row-start;
+    align-items: flex-start;
+    gap: var(--space-s);
+  }
+
+  &_table {
+    @include flex.flex-col-start;
+    align-items: flex-start;
+    gap: var(--space-m);
+    width: 100%;
+  }
+}

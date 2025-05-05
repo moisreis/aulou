@@ -1,0 +1,22 @@
+@use "../mixins/flex" as flex;
+@use "../mixins/grid" as grid;
+@use "../mixins/border" as border;
+@use "../mixins/media" as media;
+
+.RegistrationBg {
+  @include flex.flex-col-center;
+  grid-column: span 1 / span 1;
+  background-color: var(--color-secondary);
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+
+  & > img {
+    width: 200%;
+    max-width: 200%;
+  }
+}
+
+.bg-is-tertiary {
+  background-color: var(--color-tertiary-light);
+}

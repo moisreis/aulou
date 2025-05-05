@@ -1,0 +1,134 @@
+@use "../mixins/flex" as flex;
+@use "../mixins/border" as border;
+
+.Button {
+  @include flex.flex-row-center;
+  gap: var(--space-s);
+  padding: var(--space-xs) var(--space-m);
+  border-radius: var(--border-radius-small);
+  background-color: transparent;
+  font-size: var(--font-size-s);
+  color: var(--color-text-body);
+  font-weight: 500;
+  font-family: var(--font-family-body);
+  cursor: pointer;
+  @include border.border;
+  text-decoration: none;
+  width: 100%;
+  text-transform: capitalize;
+
+  & > svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  &:focus {
+    outline: 1px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  &:active {
+    outline-offset: 1px;
+  }
+
+  &_primary {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+    color: var(--color-primary-light) !important;
+  }
+
+  &_secondary {
+    background-color: var(--color-primary-light);
+    border-color: var(--color-primary-light);
+    color: var(--color-primary);
+    text-decoration: none !important;
+  }
+
+  &_tertiary {
+    background-color: var(--color-tertiary) !important;
+    border-color: var(--color-tertiary) !important;
+    color: var(--color-tertiary-light) !important;
+  }
+
+  &_destructive {
+    background-color: var(--color-destructive-light);
+    border-color: var(--color-destructive);
+    color: var(--color-body);
+    text-decoration: none !important;
+  }
+
+  &_link {
+    padding: 0 !important;
+    border: none !important;
+    text-decoration: underline !important;
+    color: var(--color-primary) !important;
+  }
+
+  &_outline {
+    background-color: var(--color-white);
+    border-color: var(--color-border);
+    color: var(--color-text-body);
+    text-decoration: none !important;
+
+    &:hover {
+      background-color: var(--color-accent);
+    }
+  }
+
+  &_accent {
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--color-text-body);
+    text-decoration: none !important;
+
+    &:hover {
+      background-color: var(--color-accent);
+    }
+  }
+}
+
+button, input[type=submit] {
+  @include flex.flex-row-center;
+  gap: var(--space-s);
+  padding: var(--space-xs) var(--space-m);
+  border-radius: var(--border-radius-small);
+  background-color: transparent;
+  font-size: var(--font-size-s);
+  color: var(--color-text-body);
+  font-weight: 500;
+  font-family: var(--font-family-body);
+  cursor: pointer;
+  @include border.border;
+  width: 100%;
+}
+
+.is-small-button {
+  padding: var(--space-2xs) var(--space-xs) !important;
+}
+
+.is-very-small-button {
+  padding: var(--space-xs) var(--space-m) !important;
+  font-size: var(--font-size-xs) !important;
+  font-weight: 400 !important;
+}
+
+.no-pad-button {
+  padding: 0 !important;
+}
+
+.is-left-aligned-button {
+  justify-content: flex-start;
+}
+
+.no-underline-button {
+  text-decoration: none !important;
+}
+
+.is-fit-content-button {
+  width: fit-content !important;
+}
+
+.is-active {
+  @include border.border;
+  background-color: var(--color-accent);
+}

@@ -1,0 +1,10 @@
+<main class="Registration">
+  <%= render 'partials/registration/bg', bg_path: "on-fire/Design_2.svg" %>
+  <%= render 'partials/registration/container', shows_standart_content: "yes", welcome_message: "Bem-vindo de volta!", welcome_feedback: "Vamos continuar de onde parou!" do %>
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+      <%= render 'partials/dashboard/input_field', f: f, name: :email, label: "Informe seu e-mail", field_type: :email_field, placeholder: "seuemail@email.com", desc: "Informe um e-mail válido" %>
+      <%= render 'partials/dashboard/input_field', f: f, name: :password, label: "Crie uma senha", field_type: :password_field, placeholder: "SuaSenha123@", desc: "Crie uma senha segura com, pelo menos, 6 caracteres" %>
+      <%= f.submit "Entrar", class: "Button Button_primary" %>
+    <% end %>
+  <% end %>
+</main>

@@ -1,0 +1,129 @@
+/*
+==========================================================================
+  Root Design Tokens – CSS Custom Properties
+==========================================================================
+
+  These variables define the foundational visual styles used across
+  the application. Organized by category, they ensure consistency
+  and ease of maintenance. Use them throughout your CSS to keep design
+  scalable and themeable.
+
+  Example usage:
+     font-size: var(--font-size-l);
+     color: var(--color-primary);
+     padding: var(--space-m);
+
+==========================================================================
+*/
+:root {
+
+  /*
+  ------------------------------
+   Typography: Fonts
+  ------------------------------
+  */
+  --font-family-heading: 'Merriweather';
+  --font-family-body: 'Inter';
+
+  /*
+  ------------------------------
+   Typography: Line Heights
+  ------------------------------
+  */
+  --line-height-heading: 1.115;
+  --line-height-body: 1.5;
+
+  /*
+  ------------------------------
+   Typography: Font Sizes
+  ------------------------------
+  */
+  --font-size-xs: 0.75rem; // 12px
+  --font-size-s: 0.875rem; // 14px
+  --font-size-m: 1rem; // 16px
+  --font-size-l: 1.125rem; // 18px
+  --font-size-xl: 1.25rem; // 20px
+  --font-size-2xl: 1.5rem; // 24px
+  --font-size-3xl: 1.75rem; // 28px
+  --font-size-4xl: 2rem; // 32px
+  --font-size-5xl: 2.25rem; // 36px
+  --font-size-6xl: 2.625rem; // 42px
+  --font-size-7xl: 3rem; // 48px
+  --font-size-8xl: 3.375rem; // 54px
+  --font-size-9xl: 3.75rem; // 60px
+  --font-size-10xl: 4.25rem; // 68px
+  --font-size-11xl: 4.75rem; // 76px
+  --font-size-12xl: 5.25rem; // 84px
+  --font-size-13xl: 5.75rem; // 92px
+
+  /*
+  ------------------------------
+   Spacing Scale: Margins, Sizes and Paddings
+  ------------------------------
+  */
+  --space-3xs: 0.125rem; // 2px
+  --space-2xs: 0.25rem; // 4px
+  --space-xs: 0.5rem; // 8px
+  --space-s: 0.75rem; // 12px
+  --space-m: 1rem; // 16px
+  --space-l: 1.5rem; // 24px
+  --space-xl: 2rem; // 32px
+  --space-2xl: 2.5rem; // 40px
+  --space-3xl: 3rem; // 48px
+  --space-4xl: 4rem; // 64px
+  --space-5xl: 5rem; // 80px
+  --space-6xl: 6rem; // 96px
+  --space-7xl: 10rem; // 160px
+
+  /*
+  ------------------------------
+   Color Palette: Branding
+  ------------------------------
+  */
+  --color-primary: #2651a7;
+  --color-primary-light: #ddedfc;
+  --color-secondary: #fde6f5;
+  --color-tertiary: #81e670;
+  --color-tertiary-light: #e2fbdd;
+
+  /*
+  ------------------------------
+   Color Palette: Text
+  ------------------------------
+  */
+  --color-text-body: hsl(0, 0%, 9%);
+  --color-text-muted: hsl(240, 3.8%, 46.1%);
+
+  /*
+  ------------------------------
+   Color Palette: UI
+  ------------------------------
+  */
+  --color-white: #ffffff;
+  --color-accent: #f8f8f8;
+  --color-accent-light: #f9f9f9;
+  --color-border: #e7e7e7;
+  --color-destructive: rgb(218, 30, 40);
+  --color-destructive-light: #ffe1e3;
+  --color-alert: rgb(255, 131, 43);
+  --color-alert-light: #ffebd4;
+  --color-success: rgb(36, 161, 72);
+  --color-success-light: #dff9e6;
+
+  /*
+  ------------------------------
+   Border: Radius
+  ------------------------------
+  */
+  --border-radius: 24px;
+  --border-radius-small: 8px;
+  --border-radius-large: 12rem;
+  --border-radius-button: 19px;
+
+  /*
+  ------------------------------
+   Box Shadow
+  ------------------------------
+  */
+  --shadow-sm: 0 1px 4px 0 rgb(0 0 0 / 0.05), 0 1px 2px -1px rgb(0 0 0 / 0.05)
+}

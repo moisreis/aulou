@@ -1,0 +1,49 @@
+@use "../mixins/flex" as flex;
+@use "../mixins/border" as border;
+
+.Badge {
+  @include flex.flex-row-center;
+  gap: var(--space-s);
+  padding: var(--space-3xs) var(--space-xs);
+  border-radius: var(--border-radius-small);
+  background-color: transparent;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-body);
+  font-weight: 600;
+  font-family: var(--font-family-body);
+  @include border.border;
+  width: fit-content;
+
+  &_primary {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+    color: var(--color-primary-light) !important;
+  }
+
+  &_outline {
+    background-color: var(--color-white) !important;
+    border-color: var(--color-border) !important;
+  }
+
+  &_secondary {
+    background-color: var(--color-secondary) !important;
+    border-color: var(--color-secondary) !important;
+  }
+
+  &_tertiary {
+    background-color: var(--color-tertiary) !important;
+    border-color: var(--color-tertiary) !important;
+  }
+
+  &_success {
+    background-color: var(--color-success-light) !important;
+    border-color: var(--color-success-light) !important;
+    color: var(--color-text-body);
+  }
+
+  &_destructive {
+    background-color: var(--color-destructive-light) !important;
+    border-color: var(--color-destructive-light) !important;
+    color: var(--color-text-body);
+  }
+}

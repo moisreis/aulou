@@ -1,0 +1,38 @@
+<div class="DashboardDataTable">
+  <%= search_form_for q_object, url: search_url, method: :get, html: { data: { turbo_frame: turbo_frame_id } } do |f| %>
+    <div class="DashboardDataTable_filters">
+      <% filters.each do |field| %>
+        <div class="InputField">
+          <%= f.label field[:key], field[:label] %>
+          <p><%= field[:description] %></p>
+          <%= f.search_field field[:key], placeholder: field[:placeholder], class: "is-small-input" %>
+        </div>
+      <% end %>
+      <% if sort_options.present? %>
+        <div class="InputField">
+          <%= f.label :s, "Ordenar por" %>
+          <p><%= sort_description %></p>
+          <%= f.select :s, options_for_select(sort_options, selected: params.dig(:q, :s)), {}, class: "is-small-input choices-single-select" %>
+        </div>
+      <% end %>
+    </div>
+    <div class="DashboardDataTable_actions">
+      <%= f.submit "Filtrar", class: "Button Button_primary is-small-button is-fit-content-button" %>
+      <%= link_to search_url, class: "Button Button_outline is-small-button is-fit-content-button", data: { turbo_frame: turbo_frame_id } do %>
+        <%= content_tag :span, "Limpar filtros" %>
+      <% end %>
+      <% if export_url.present? %>
+        <%= link_to "Exportar como PDF", export_url, class: "Button Button_outline is-small-button is-fit-content-button", target: "_blank" %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <turbo-frame id="<%= turbo_frame_id %>" class="DashboardDataTable_table">
+    <%= render partial: "partials/dashboard/table", locals: {
+      columns_header: columns_header,
+      columns_body: columns_body,
+      models: models
+    } %>
+    <%= paginate models %>
+  </turbo-frame>
+</div>

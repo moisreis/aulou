@@ -1,0 +1,15 @@
+<% is_inactive ||= nil %>
+<% input_classes = is_inactive ? 'inactive' : '' %>
+<div class="InputField">
+  <%= f.label name, label %>
+  <% placeholder ||= nil %>
+  <% if placeholder.present? %>
+    <%= f.send(field_type || :text_field, name, placeholder: placeholder, class: input_classes, aria: { describedby: "#{name}-desc" }) %>
+  <% else %>
+    <%= f.send(field_type || :text_field, name, class: input_classes, aria: { describedby: "#{name}-desc" }) %>
+  <% end %>
+  <% if f.object.errors[name].present? %>
+    <%= content_tag :span, f.object.errors.full_messages_for(name).first, class: "InputField_error" %>
+  <% end %>
+  <%= content_tag :p, desc, id: "#{name}-desc" if desc.present? %>
+</div>

@@ -1,0 +1,36 @@
+@use "../mixins/flex" as flex;
+@use "../mixins/border" as border;
+@use "../mixins/media" as media;
+
+/*
+==========================================================================
+  Form Layout Base Styles
+==========================================================================
+
+  Defines the default layout and spacing for forms and form fields.
+  Ensures consistency in alignment, spacing, and typography for inputs
+  and their surrounding labels or descriptions.
+
+==========================================================================
+*/
+form, .field_with_errors {
+  width: 100%;
+  @include flex.flex-col-start;
+  align-items: flex-start;
+  gap: var(--space-m);
+}
+
+/*
+==========================================================================
+  Input Error Styling
+==========================================================================
+
+  Highlights form inputs with validation errors using a red outline to
+  provide immediate visual feedback to the user.
+
+==========================================================================
+*/
+.field_with_errors > input {
+  outline: 1px solid var(--color-destructive);
+  outline-offset: 1px;
+}

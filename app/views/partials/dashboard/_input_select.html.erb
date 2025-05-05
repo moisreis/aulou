@@ -1,0 +1,12 @@
+<div class="InputField">
+  <%= form.label name, label %>
+  <%= form.select(
+        name,
+        options_for_select(collection.map { |item| [item[text_method], item[value_method]] }, ids),
+        { include_blank: "Selecione uma opção" },
+        { class: "choices-single-select is-big", aria: { describedby: "#{name}-desc" } }
+      ) %>
+  <% if desc.present? %>
+    <%= content_tag :p, desc, id: "#{name}-desc" %>
+  <% end %>
+</div>

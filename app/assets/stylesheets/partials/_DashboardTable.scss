@@ -1,0 +1,74 @@
+@use "../mixins/flex" as flex;
+@use "../mixins/grid" as grid;
+@use "../mixins/border" as border;
+@use "../mixins/media" as media;
+
+.DashboardTable {
+  max-width: 100%;
+  width: 100%;
+  //@include border.border;
+  font-size: var(--font-size-s);
+  border-collapse: collapse;
+
+  &_header {
+    max-width: 100%;
+    width: 100%;
+    @include border.border-bottom;
+
+    &-col {
+      width: auto;
+      text-align: left;
+      padding: var(--space-s);
+    }
+
+    &-row {
+      max-width: 100%;
+      width: 100%;
+      @include border.border-bottom;
+      background-color: var(--color-accent-light);
+
+      th {
+        text-align: left;
+        padding: var(--space-xs) var(--space-l);
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: var(--font-size-xs);
+      }
+    }
+  }
+
+  &_body {
+    max-width: 100%;
+    width: 100%;
+
+    &-col {
+      width: auto;
+      text-align: left;
+      padding: var(--space-s);
+      font-size: var(--font-size-s);
+
+      & > img {
+        border-radius: var(--border-radius-large);
+        object-fit: cover;
+        width: var(--space-xl);
+        height: var(--space-xl);
+      }
+    }
+
+    &-row {
+      width: 100%;
+      gap: 0;
+      @include border.border-bottom;
+      padding: 0 5rem;
+
+      &:hover {
+        background-color: var(--color-accent);
+      }
+
+      td {
+        padding: var(--space-2xs) var(--space-l);
+        text-align: left;
+      }
+    }
+  }
+}

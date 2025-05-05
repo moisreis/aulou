@@ -1,0 +1,5 @@
+@use "../mixins/grid" as grid;
+
+.Registration {
+  @include grid.grid-4;
+}

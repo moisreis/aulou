@@ -1,0 +1,26 @@
+<table class="DashboardTable">
+  <thead class="DashboardTable_header">
+  <tr class="DashboardTable_header-row">
+    <% columns_header ||= [] %>
+    <% columns_header.each do |col_header| %>
+      <th class="DashboardTable_header-col"><%= col_header %></th>
+    <% end %>
+    <th class="DashboardTable_header-col"></th>
+  </tr>
+  </thead>
+  <tbody class="DashboardTable_body">
+  <% models.each do |model| %>
+    <tr class="DashboardTable_body-row">
+      <% columns_body ||= [] %>
+      <% columns_body.each do |col_body| %>
+        <td class="DashboardTable_body-col"><%= model.public_send(col_body) %></td>
+      <% end %>
+      <td class="DashboardTable_body-col">
+        <%= link_to edit_polymorphic_path([:admins, model]), class: 'Button Button_link is-small-button is-fit-content-button' do %>
+          <%= content_tag :span, "Editar" %>
+        <% end %>
+      </td>
+    </tr>
+  <% end %>
+  </tbody>
+</table>

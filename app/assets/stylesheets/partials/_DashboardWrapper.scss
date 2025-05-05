@@ -1,0 +1,23 @@
+@use "../mixins/flex" as flex;
+@use "../mixins/grid" as grid;
+@use "../mixins/border" as border;
+@use "../mixins/media" as media;
+
+.DashboardWrapper {
+  min-height: 100vh;
+  background-color: var(--color-accent);
+  @include grid.grid-16;
+
+  &_main {
+    @include flex.flex-col-start;
+    grid-column: span 14 / span 14;
+    //margin: var(--space-m);
+    //border-radius: var(--border-radius-small);
+    background-color: var(--color-white);
+    min-height: 100vh;
+    align-items: flex-start;
+    padding: var(--space-xl);
+    //@include border.border;
+    gap: var(--space-3xl);
+  }
+}

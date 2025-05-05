@@ -1,0 +1,10 @@
+<% model_labels = { student: "estudante", admin: "diretor", guardian: "responsável", teacher: "professor" } %>
+<% model_names = model_labels.keys.map(&:to_s) - [model_name] %>
+
+<div class="ModelLinks">
+  <% model_names.each do |other_model| %>
+    <% path_helper = controller_name != 'sessions' ? "new_#{other_model}_registration_path" : "new_#{other_model}_session_path" %>
+    <%= link_to "Sou #{model_labels[other_model.to_sym]}", send(path_helper), class: "Button Button_link is-very-small-button no-pad-button" %>
+  <% end %>
+  <%= link_to "Voltar", root_path, class: "Button Button_link is-very-small-button no-pad-button" %>
+</div>

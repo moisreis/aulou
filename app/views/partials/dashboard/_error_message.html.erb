@@ -1,0 +1,11 @@
+<% if model.errors.any? %>
+  <div class="error-message">
+    <h4><%= pluralize(model.errors.count, "erros") %> impediram
+      o <%= resource_name || model.model_name.human.downcase %> de ser salvo:</h4>
+    <div>
+      <% model.errors.full_messages.each do |msg| %>
+        <div><%= msg %></div>
+      <% end %>
+    </div>
+  </div>
+<% end %>
